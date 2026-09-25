@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Create your account</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--ink:#202924;--green:#2f5a47;--cream:#f7f5ee;--line:#d7ddd5;--red:#b52e39}*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--cream)}.page{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}.intro{background:var(--green);color:#fff;padding:8vh 10%;display:flex;flex-direction:column;justify-content:space-between}.brand{font:700 29px 'Playfair Display',serif;letter-spacing:-1px}.brand span{color:#d8ed91}.intro h1{font:700 clamp(43px,5vw,67px)/1.04 'Playfair Display',serif;letter-spacing:-2px;margin:10px 0 17px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;margin:0;color:#87a88f}.intro>div>p:last-child{max-width:430px;line-height:1.65;color:#e0ebe0}.intro small{font-size:13px;color:#d9e5da}.intro small a{color:#fff;text-underline-offset:4px}.form-panel{display:grid;place-items:center;padding:55px 9%}.form-panel form{width:100%;max-width:420px}.form-panel .eyebrow{color:var(--green)}h2{font:700 39px 'Playfair Display';letter-spacing:-1.3px;margin:9px 0 4px}.subtext{font-size:13px;color:#758078;margin:0 0 29px}.field{margin:19px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}.field input{width:100%;border:1px solid var(--line);background:#fff;padding:13px 14px;border-radius:4px;font:14px 'DM Sans';outline:none;transition:border .2s,box-shadow .2s}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #2f5a4718}.field input.invalid{border-color:var(--red)}.password-wrap{position:relative}.password-wrap input{padding-right:58px}.password-wrap button{position:absolute;right:7px;top:7px;border:0;background:transparent;color:var(--green);font:700 11px 'DM Sans';cursor:pointer;padding:7px}.error{min-height:17px;margin:5px 0 0;color:var(--red);font-size:11px}.submit{border:0;border-radius:4px;width:100%;margin-top:7px;padding:14px;background:var(--green);color:white;font:700 14px 'DM Sans';cursor:pointer;transition:.2s}.submit span{font-size:18px;margin-left:6px}.submit:disabled{background:#b8c1ba;color:#eef1ef;cursor:not-allowed}.submit:not(:disabled):hover{background:#214534}.success{text-align:center;background:#e5f3de;color:#2f5a47;padding:11px;border-radius:4px;font-size:12px;font-weight:700}@media(max-width:720px){.page{grid-template-columns:1fr}.intro{min-height:330px;padding:40px 8%}.intro h1{font-size:47px}.intro small{margin-top:40px}.form-panel{padding:52px 8%}}
+
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <a href="#" class="brand">join<span>.</span></a>
+      <div><p class="eyebrow">WELCOME</p><h1>A good place<br />to begin.</h1><p>Create an account to save your preferences and make every visit feel a little more yours.</p></div>
+      <small>Already a member? <a href="#">Sign in</a></small>
+    </section>
+    <section class="form-panel">
+      <form id="registrationForm" novalidate>
+        <p class="eyebrow">CREATE ACCOUNT</p><h2>Nice to meet you.</h2><p class="subtext">All fields are required.</p>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="nameError" /><p class="error" id="nameError"></p></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="emailError" /><p class="error" id="emailError"></p></div>
+        <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" aria-describedby="passwordError" /><button type="button" id="passwordToggle" aria-label="Show password">Show</button></div><p class="error" id="passwordError"></p></div>
+        <button id="submitButton" class="submit" type="submit" disabled>Create account <span>→</span></button><p class="success" id="successMessage" hidden>Account created successfully. Welcome aboard!</p>
+      </form>
+    </section>
+  </main>
+  <script>
+const form = document.querySelector('#registrationForm');
+const nameInput = document.querySelector('#name');
+const emailInput = document.querySelector('#email');
+const passwordInput = document.querySelector('#password');
+const submitButton = document.querySelector('#submitButton');
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function setError(input, message) {
+  document.querySelector(`#${input.id}Error`).textContent = message;
+  input.classList.toggle('invalid', Boolean(message));
+  input.setAttribute('aria-invalid', Boolean(message));
+  return !message;
+}
+function validateName() { return setError(nameInput, nameInput.value.trim() ? '' : 'Please enter your name.'); }
+function validateEmail() { return setError(emailInput, emailPattern.test(emailInput.value.trim()) ? '' : 'Enter a valid email address.'); }
+function validatePassword() { return setError(passwordInput, passwordInput.value.length >= 6 ? '' : 'Your password must be at least 6 characters.'); }
+function validateForm() { const valid = validateName() && validateEmail() && validatePassword(); submitButton.disabled = !valid; return valid; }
+
+[nameInput, emailInput, passwordInput].forEach(input => input.addEventListener('input', validateForm));
+document.querySelector('#passwordToggle').addEventListener('click', () => {
+  const visible = passwordInput.type === 'text';
+  passwordInput.type = visible ? 'password' : 'text';
+  document.querySelector('#passwordToggle').textContent = visible ? 'Show' : 'Hide';
+});
+form.addEventListener('submit', event => { event.preventDefault(); if (validateForm()) document.querySelector('#successMessage').hidden = false; });
+
+</script>
+</body>
+</html>
